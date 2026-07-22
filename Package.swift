@@ -90,6 +90,8 @@ let package = Package(
                 .define("_WINSOCKAPI_", .when(platforms: [.windows])),
                 .define("NOMINMAX", .when(platforms: [.windows])),
                 .define("NOCRYPT", .when(platforms: [.windows])),
+                // Disable assembly on Windows as SPM doesn't support .S files on Windows
+                .define("OPENSSL_NO_ASM", .when(platforms: [.windows])),
             ],
             cxxSettings: [
                 .define("_WINSOCKAPI_", .when(platforms: [.windows])),
