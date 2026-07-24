@@ -39,8 +39,14 @@ import struct WinSDK.IN6_ADDR
 
 import func WinSDK.inet_ntop
 
-private typealias in_addr = WinSDK.IN_ADDR
-private typealias in6_addr = WinSDK.IN6_ADDR
+// NOT `private` (unlike swift-nio's own SocketAddresses.swift, which only ever uses these inside
+// `private`-storage-backed public structs): this file's `internal enum IPAddress` below uses
+// `in_addr`/`in6_addr` directly as associated values, and Swift forbids an `internal` (or more
+// visible) declaration from exposing a `private`/`fileprivate` type in its signature -- confirmed
+// via a real Windows CI failure (`enum case in an internal enum uses a private type`) after the
+// first attempt at this fix used `private typealias`.
+typealias in_addr = WinSDK.IN_ADDR
+typealias in6_addr = WinSDK.IN6_ADDR
 #else
 #error("unsupported os")
 #endif
