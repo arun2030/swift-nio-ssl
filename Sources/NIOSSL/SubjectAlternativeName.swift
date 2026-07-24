@@ -26,6 +26,21 @@ import Glibc
 import Android
 #elseif os(Windows)
 import ucrt
+
+// `ucrt` alone doesn't provide Winsock's `in_addr`/`in6_addr`/`inet_ntop`/`AF_INET`/`AF_INET6` --
+// those are WinSDK (Winsock2) symbols, not C runtime ones. Pull in the specific symbols needed
+// (matching swift-nio's own already-Windows-portable BSDSocketAPI.swift/SocketAddresses.swift)
+// and alias the POSIX names locally so the rest of this file's code is unchanged.
+import let WinSDK.AF_INET
+import let WinSDK.AF_INET6
+
+import struct WinSDK.IN_ADDR
+import struct WinSDK.IN6_ADDR
+
+import func WinSDK.inet_ntop
+
+private typealias in_addr = WinSDK.IN_ADDR
+private typealias in6_addr = WinSDK.IN6_ADDR
 #else
 #error("unsupported os")
 #endif
